@@ -3,6 +3,15 @@ info:
   title: Ferryhouse Booking API
   version: 1.2.0
 paths:
+  /routes:
+    get:
+      summary: List routes
+      responses:
+        "200":
+          description: All routes
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: "#/components/schemas/Route"}}
   /bookings/{booking_id}:
     get:
       summary: Fetch one booking
@@ -28,6 +37,14 @@ paths:
           content:
             application/json:
               schema: {$ref: "#/components/schemas/Booking"}
+    get:
+      summary: List bookings
+      responses:
+        "200":
+          description: All bookings
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: "#/components/schemas/Booking"}}
 components:
   schemas:
     Route:
@@ -42,9 +59,10 @@ components:
       properties:
         booking_id: {type: string}
         route_id: {type: string}
-        passengerName: {type: string}
+        passenger_name: {type: string}
         sail_date: {type: string}
         status: {type: string, enum: [held, confirmed, cancelled]}
+        total_price: {type: number}
     BookingCreate:
       type: object
       required: [route_id, passenger_name, sail_date]
